@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Buat Pesanan - JomokFood</title>
+</head>
+<body>
+<h2>Buat Pesanan</h2>
+<label>Nama Customer: <input type="text" name="customerName" required /></label><br/>
+<label>Email: <input type="email" name="email" required /></label><br/>
+
+<h3>Items</h3>
+<div>
+<label>Product 1 ID: <input type="text" name="items[0][productId]" value="p1" required /></label>
+<label>Quantity: <input type="number" name="items[0][quantity]" value="1" min="1" required /></label>
+</div>
+<div>
+<label>Product 2 ID: <input type="text" name="items[1][productId]" value="p2" required /></label>
+<label>Quantity: <input type="number" name="items[1][quantity]" value="0" min="0" required /></label>
+</div>
+
+<button type="submit">Kirim Pesanan</button>
+</form>
+
+<pre id="response"></pre>
+
+<script>
+const form = document.getElementById('orderForm');
+const pre = document.getElementById('response');
+
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+const formData = new FormData(form);
+
+const customerName = formData.get('customerName');
+const email = formData.get('email');
+
+
+const items = [];
+for (let i = 0; i < 2; i++) {
+const productId = formData.get(`items[${i}][productId]`);
+const quantity = formData.get(`items[${i}][quantity]`);
+if (productId && Number(quantity) > 0) {
+items.push({ productId, quantity: Number(quantity) });
+}
+}
+
+const payload = { customerName, email, items };
+
+const res = await fetch('/api/orders', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload),
+});
+
+const data = await res.json();
+pre.textContent = JSON.stringify(data, null, 2);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+"name": "tpm_backend_miniproject1_louis_kelompok2",
+"version": "1.0.0",
+"description": "Mini project 1 - JomokFood (backend Express.js)",
+"main": "server.js",
+"scripts": {
+"start": "node server.js",
+"start:dev": "nodemon server.js"
+},
+"author": "Ferdinand Louis",
+"license": "MIT",
+"dependencies": {
+"express": "^4.18.2",
+"dotenv": "^16.0.3",
+"nanoid": "^4.0.0"
+},
+"devDependencies": {
+"nodemon": "^2.0.22"
+}
+}
